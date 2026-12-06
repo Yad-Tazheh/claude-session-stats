@@ -36,9 +36,10 @@ const NOCTALIA: Record<string, string> = {
   magenta: '#7c80b4',
 }
 const tint = (color: string) => NOCTALIA[color] ?? color
-// Near the app's own frame gray, a touch of Noctalia indigo: the band, and its cards
-const BAND_BG = '#232323'
-const CARD_BG = '#232323'
+// Band and report draw no fill, so the active theme's background shows through.
+// The hover card needs a solid fill to hide the row under it: 'inverseText' is the
+// theme key that tracks the background (dark on dark themes, light on light ones)
+const CARD_FILL = 'inverseText'
 // The prompt-in count, in the bar and the report
 const IN_COLOR = '#FF00FF'
 // The report button: a toned-down purple
@@ -340,9 +341,6 @@ export const register: Register = on => {
     const left = brand(fits)
     const groups = right(gauges)
     const fill = Math.max(2, avail ? avail - total(fits, gauges) + 2 : 4)
-    // Terminals without true color round the soft darks to navy or gray: go clear there
-    const bandBg = terminal ? undefined : BAND_BG
-    const cardBg = terminal ? undefined : CARD_BG
 
     const sep = (
       <Text key="sep" color={terminal ? RULE : '#45455c'}>
@@ -379,7 +377,7 @@ export const register: Register = on => {
 
     // Three columns of at most five lines, so the report fits without a scroll
     const report = pinned ? (
-      <Box key="report" flexDirection="row" backgroundColor={cardBg} paddingX={1} marginTop={terminal ? 0 : 1}>
+      <Box key="report" flexDirection="row" paddingX={1} marginTop={terminal ? 0 : 1}>
         {section(
           'act',
           'ACTIVITY',
@@ -427,7 +425,7 @@ export const register: Register = on => {
     const dot = pinned ? '▼' : '▶'
 
     return (
-      <Box flexDirection="column" backgroundColor={bandBg} paddingX={1}>
+      <Box flexDirection="column" paddingX={1}>
         <Box key="bar" flexDirection="row" flexWrap="wrap">
           <Box key="open" flexGrow={1} flexDirection="row">
             <Box key="dot" flexShrink={0}>
@@ -451,7 +449,7 @@ export const register: Register = on => {
                 display="none"
                 hover={{ display: 'flex' }}
                 // The hover card still needs a fill to hide the row under it
-                backgroundColor={terminal ? '#161616' : CARD_BG}
+                backgroundColor={CARD_FILL}
                 paddingX={1}
                 // Wide enough for the whole card: one line, never wrapped
                 // The desktop's proportional font and emoji run wider than cells: give it room
