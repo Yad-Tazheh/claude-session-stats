@@ -25,15 +25,15 @@ const isBusy = atom({ plugin: 'session-stats', key: 'isBusy' } as const, false)
 const spark = atom({ plugin: 'session-stats', key: 'spark' } as const, [] as number[])
 const SPARK_KEEP = 24
 
-// Noctalia's dark palette (noctalia-dev/noctalia-shell, Noctalia-default) for the named colors
+// The named colors, all at the theme blue's tone (#00B6DB): full saturation, 43% lightness
 const NOCTALIA: Record<string, string> = {
   white: '#f3edf7',
-  blue: '#a9aefe',
-  cyan: '#9BFECE',
-  green: '#9BFECE',
-  yellow: '#fff59b',
-  red: '#FD4663',
-  magenta: '#7c80b4',
+  blue: '#00B6DB',
+  cyan: '#00DBDB',
+  green: '#00DB6E',
+  yellow: '#DBDB00',
+  red: '#DB0025',
+  magenta: '#DB00DB',
 }
 const tint = (color: string) => NOCTALIA[color] ?? color
 // Band and report draw no fill, so the active theme's background shows through.
@@ -41,18 +41,18 @@ const tint = (color: string) => NOCTALIA[color] ?? color
 // theme key that tracks the background (dark on dark themes, light on light ones)
 const CARD_FILL = 'inverseText'
 // The prompt-in count, in the bar and the report
-const IN_COLOR = '#FF00FF'
+const IN_COLOR = '#DB00DB'
 // The report button: the theme's suggestion color, as ponytail's level dot
 const DOT_COLOR = 'suggestion'
 // The output count; and a peach for write/new and the fourth context row
-const OUT_COLOR = '#03EFFC'
-const ACCENT_ORANGE = '#FFB38A'
+const OUT_COLOR = '#00DBDB'
+const ACCENT_ORANGE = '#DB6E00'
 // Fixed grays instead of the theme's dim and gray, so every install draws the same
 const MUTED = '#8C8C8C'
-// The report's gauges, set to sit beside the yellow pulse: a sky blue and a mint green;
+// The report's gauges: the theme's suggestion blue as measured (the fade needs hex), and a green of the same saturation and lightness;
 // they still turn red when the cache misses or the context runs full
-const TOK_BAR = '#5AB4FF'
-const CTX_BAR = '#5FE3A1'
+const TOK_BAR = '#00B6DB'
+const CTX_BAR = '#00DB6E'
 const RULE = '#6B6B6B'
 
 const fmtTok = (n: number) =>
@@ -75,10 +75,10 @@ const meter = (pct: number, n: number) => {
 // Haiku green, Sonnet magenta
 const pulseColor = (model: string) => {
   const m = model.toLowerCase()
-  if (m.includes('fable')) return '#FF9A1F'
-  if (m.includes('haiku')) return '#22E55A'
-  if (m.includes('sonnet')) return '#FF00FF'
-  return '#FFE81A'
+  if (m.includes('fable')) return '#DB6E00'
+  if (m.includes('haiku')) return '#00DB6E'
+  if (m.includes('sonnet')) return '#DB00DB'
+  return '#DBDB00'
 }
 
 // A soft light gray carrying a hint of a color: easy on the eye for rows of numbers
