@@ -42,8 +42,8 @@ const tint = (color: string) => NOCTALIA[color] ?? color
 const CARD_FILL = 'inverseText'
 // The prompt-in count, in the bar and the report
 const IN_COLOR = '#FF00FF'
-// The report button: a toned-down purple
-const DOT_COLOR = '#9580D6'
+// The report button: the theme's suggestion color, as ponytail's level dot
+const DOT_COLOR = 'suggestion'
 // The output count; and a peach for write/new and the fourth context row
 const OUT_COLOR = '#03EFFC'
 const ACCENT_ORANGE = '#FFB38A'
