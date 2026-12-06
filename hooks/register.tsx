@@ -252,7 +252,7 @@ export const register: Register = on => {
       )
 
     // The left side: mark, state, counts and the pulse; one pressable with the gap
-    const state: Seg[] = busy ? [['◉ ', beat], ['live', beat]] : [['○ '], ['standby']]
+    const state: Seg[] = busy ? [['◉ ', DOT_COLOR], ['live', DOT_COLOR]] : [['○ '], ['standby']]
     // A glow gauge: filled to the latest speed against the peak, fading in toward the tip
     const glow = (n: number): Seg[] => {
       const last = pulse[pulse.length - 1] ?? 0
