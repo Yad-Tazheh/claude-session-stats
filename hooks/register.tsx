@@ -36,6 +36,7 @@ const NOCTALIA: Record<string, string> = {
   magenta: '#DB00DB',
 }
 const tint = (color: string) => NOCTALIA[color] ?? color
+// Near the app's own frame gray, a touch of Noctalia indigo: the band, and its cards
 // Band and report draw no fill, so the active theme's background shows through.
 // The hover card needs a solid fill to hide the row under it: 'inverseText' is the
 // theme key that tracks the background (dark on dark themes, light on light ones)
@@ -52,7 +53,7 @@ const MUTED = '#8C8C8C'
 // The report's gauges: the theme's suggestion blue as measured (the fade needs hex), and a green of the same saturation and lightness;
 // they still turn red when the cache misses or the context runs full
 const TOK_BAR = '#00B6DB'
-const CTX_BAR = '#00DB6E'
+const CTX_BAR = '#8B7CFF'
 const RULE = '#6B6B6B'
 
 const fmtTok = (n: number) =>
@@ -216,7 +217,7 @@ export const register: Register = on => {
     const ttft = s.ttftCount ? (s.ttftMs / s.ttftCount / 1000).toFixed(1) : '-'
     const hitColor = cacheHit >= 80 ? 'green' : cacheHit >= 50 ? 'yellow' : 'red'
     const ctxPct = c?.percent ?? 0
-    const ctxColor = ctxPct < 50 ? 'green' : ctxPct < 80 ? 'yellow' : 'red'
+    const ctxColor = ctxPct < 50 ? CTX_BAR : ctxPct < 80 ? 'yellow' : 'red'
     // TOKENS and CONTEXT each keep one tone, in the bar and the report: red when bad
     const tokTone = hitColor === 'red' ? 'red' : TOK_BAR
     const ctxTone = ctxColor === 'red' ? 'red' : CTX_BAR
@@ -332,7 +333,7 @@ export const register: Register = on => {
 
     // The widest form that fits: meters and pulse first to go
     const total = (wideLeft: boolean, gauges: boolean) =>
-      width(brand(wideLeft)) + right(gauges).reduce((n, g) => n + width(g.label) + GAP, 0) + 6
+      width(brand(wideLeft)) + right(gauges).reduce((n, g) => n + width(g.label) + GAP, 0) + 10 // slack for emoji drawn wider than counted
     const room = (wideLeft: boolean, g: boolean) => !avail || total(wideLeft, g) <= avail
     // Gauges ride beside the percents only while live; standby shows the numbers alone.
     // Live, the gauges win over the long pulse: it shortens before they drop
@@ -340,7 +341,7 @@ export const register: Register = on => {
     const fits = room(true, gauges)
     const left = brand(fits)
     const groups = right(gauges)
-    const fill = Math.max(2, avail ? avail - total(fits, gauges) + 2 : 4)
+    // Terminals without true color round the soft darks to navy or gray: go clear there
 
     const sep = (
       <Text key="sep" color={terminal ? RULE : '#45455c'}>
@@ -426,16 +427,17 @@ export const register: Register = on => {
 
     return (
       <Box flexDirection="column" paddingX={1}>
-        <Box key="bar" flexDirection="row" flexWrap="wrap">
-          <Box key="open" flexGrow={1} flexDirection="row">
+        {/* One line always: the left side gives way before the time ever wraps */}
+        <Box key="bar" flexDirection="row" flexWrap="nowrap" overflow="hidden">
+          <Box key="open" flexGrow={1} flexShrink={1} flexDirection="row" overflow="hidden">
             <Box key="dot" flexShrink={0}>
               {/* No label: the colored child is what the button draws */}
               <Button key="dot" plain hover={{ bold: true }} onPress={() => update($, isPinned, v => !v)}>
                 <Text color={DOT_COLOR}>{dot}</Text>
               </Button>
             </Box>
-            <Text>{draw(left)}</Text>
-            <Text>{' '.repeat(fill)}</Text>
+            {/* Flex pushes the groups right; no hand-counted padding to overflow */}
+            <Text wrap="truncate-end">{draw(left)}</Text>
           </Box>
           {groups.map(g => (
             // The hover card is a child of the keyed Box, pinned to its right edge
